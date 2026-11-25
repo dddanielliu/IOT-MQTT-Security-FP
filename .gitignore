@@ -2,7 +2,10 @@
 mosquitto/config/passwd
 mosquitto/data/
 mosquitto/log/
+mosquitto/config/certs/
 .env
+
+/experiments/
 
 /.vscode/
 
