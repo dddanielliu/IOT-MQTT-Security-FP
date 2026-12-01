@@ -1,0 +1,4 @@
+monitor-1  | factory/machine1/temperature {"value":25.00,"seq":990004,"ts":1796099625}
+monitor-1  | factory/machine1/temperature {"value":25.00,"seq":990004,"ts":1796099625}
+monitor-1  | factory/machine1/temperature {"value":26.00,"seq":990005,"ts":1796099626}
+monitor-1  | factory/machine1/temperature {"value":27.00,"seq":990006,"ts":1796099566}
