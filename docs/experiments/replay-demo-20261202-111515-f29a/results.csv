@@ -1,0 +1,5 @@
+case,seq,expected_guard,actual_guard,baseline_count_for_seq,csv_count_for_seq,status
+normal A,1870111822541,Accepted,Accepted,2,1,PASS
+replay A,1870111822541,Duplicate,Duplicate,2,1,PASS
+normal B,1870111822542,Accepted,Accepted,1,1,PASS
+expired C,1870111822543,Out of Window,Out of Window,1,0,PASS
