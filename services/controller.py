@@ -43,6 +43,8 @@ def main():
     client.message_callback_add(TOPIC_TEMP, on_temp)
     client.loop_start()
     print("controller up", flush=True)
+    # Give the device time to subscribe before the first command, so no early message is lost.
+    time.sleep(3)
 
     while True:
         publish(client, "set_setpoint", round(25.0 + random.uniform(-0.5, 0.5), 2))
