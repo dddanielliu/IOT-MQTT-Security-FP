@@ -1,0 +1,11 @@
+Run: 0defc631ed40
+Endpoint: 127.0.0.1:1883 (plaintext local lab)
+Completed: 4/4
+PASS=4 FAIL=0 ERROR=0
+Baseline received: 4/4
+Guard decisions: 4/4
+Guard CSV outputs: 2/2
+Publisher PUBACKs: [0, 0, 0, 0]
+Observation window: 3 seconds after publishing.
+Baseline is a fresh independent monitor subscription, not a historical Docker log.
+Replay A rows share per-sequence baseline and CSV counts.
