@@ -1,0 +1,7 @@
+Run: 949f6502e85a
+Endpoint: 127.0.0.1:1883 (MQTT v5 / QoS 1, plaintext lab)
+Completed: 33/33
+PASS=33 FAIL=0 ERROR=0
+Observation window per subscription group: 2 seconds after publishing.
+Wildcard checks measure delivery of the two lab topics, not whether a filter is accepted.
+Negative delivery results are bounded observations, with a positive recipient control.
