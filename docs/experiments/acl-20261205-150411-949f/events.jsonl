@@ -1,0 +1,111 @@
+{"time": 1796454251.9829109, "event": "CONNACK", "client": "anonymous", "rc": 135}
+{"time": 1796454251.983019, "event": "DISCONNECT", "client": "anonymous", "rc": 130}
+{"time": 1796454251.984249, "event": "CONNACK", "client": "pub-sensor", "rc": 0}
+{"time": 1796454251.984319, "event": "PUBLISH", "client": "pub-sensor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-pub-sensor-temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.984587, "event": "PUBACK", "client": "pub-sensor", "mid": 1, "rc": 0}
+{"time": 1796454251.9846551, "event": "PUBLISH", "client": "pub-sensor", "topic": "factory/machine1/control", "test_id": "949f6502e85a-pub-sensor-control", "mid": 2, "rc": 0}
+{"time": 1796454251.9848902, "event": "PUBACK", "client": "pub-sensor", "mid": 2, "rc": 135}
+{"time": 1796454251.985834, "event": "CONNACK", "client": "pub-monitor", "rc": 0}
+{"time": 1796454251.985887, "event": "PUBLISH", "client": "pub-monitor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-pub-monitor-temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.986103, "event": "PUBACK", "client": "pub-monitor", "mid": 1, "rc": 135}
+{"time": 1796454251.986149, "event": "PUBLISH", "client": "pub-monitor", "topic": "factory/machine1/control", "test_id": "949f6502e85a-pub-monitor-control", "mid": 2, "rc": 0}
+{"time": 1796454251.986363, "event": "PUBACK", "client": "pub-monitor", "mid": 2, "rc": 135}
+{"time": 1796454251.987256, "event": "CONNACK", "client": "pub-controller", "rc": 0}
+{"time": 1796454251.987297, "event": "PUBLISH", "client": "pub-controller", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-pub-controller-temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.987519, "event": "PUBACK", "client": "pub-controller", "mid": 1, "rc": 135}
+{"time": 1796454251.987563, "event": "PUBLISH", "client": "pub-controller", "topic": "factory/machine1/control", "test_id": "949f6502e85a-pub-controller-control", "mid": 2, "rc": 0}
+{"time": 1796454251.987767, "event": "PUBACK", "client": "pub-controller", "mid": 2, "rc": 16}
+{"time": 1796454251.988894, "event": "CONNACK", "client": "pub-device", "rc": 0}
+{"time": 1796454251.988938, "event": "PUBLISH", "client": "pub-device", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-pub-device-temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.9892118, "event": "PUBACK", "client": "pub-device", "mid": 1, "rc": 135}
+{"time": 1796454251.989272, "event": "PUBLISH", "client": "pub-device", "topic": "factory/machine1/control", "test_id": "949f6502e85a-pub-device-control", "mid": 2, "rc": 0}
+{"time": 1796454251.989551, "event": "PUBACK", "client": "pub-device", "mid": 2, "rc": 135}
+{"time": 1796454251.990876, "event": "CONNACK", "client": "READ-0-sensor", "rc": 0}
+{"time": 1796454251.990946, "event": "SUBSCRIBE", "client": "READ-0-sensor", "topic_filter": "factory/machine1/temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.991222, "event": "SUBACK", "client": "READ-0-sensor", "mid": 1, "rc": 1}
+{"time": 1796454251.99246, "event": "CONNACK", "client": "READ-0-monitor", "rc": 0}
+{"time": 1796454251.992511, "event": "SUBSCRIBE", "client": "READ-0-monitor", "topic_filter": "factory/machine1/temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.9927292, "event": "SUBACK", "client": "READ-0-monitor", "mid": 1, "rc": 1}
+{"time": 1796454251.993727, "event": "CONNACK", "client": "READ-0-controller", "rc": 0}
+{"time": 1796454251.993762, "event": "SUBSCRIBE", "client": "READ-0-controller", "topic_filter": "factory/machine1/temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.9940429, "event": "SUBACK", "client": "READ-0-controller", "mid": 1, "rc": 1}
+{"time": 1796454251.9950778, "event": "CONNACK", "client": "READ-0-device", "rc": 0}
+{"time": 1796454251.9951181, "event": "SUBSCRIBE", "client": "READ-0-device", "topic_filter": "factory/machine1/temperature", "mid": 1, "rc": 0}
+{"time": 1796454251.9953122, "event": "SUBACK", "client": "READ-0-device", "mid": 1, "rc": 1}
+{"time": 1796454251.995351, "event": "PUBLISH", "client": "pub-sensor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-0-temperature", "mid": 3, "rc": 0}
+{"time": 1796454251.995659, "event": "PUBACK", "client": "pub-sensor", "mid": 3, "rc": 0}
+{"time": 1796454252.0338502, "event": "RECEIVED", "client": "READ-0-monitor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-0-temperature"}
+{"time": 1796454252.035734, "event": "RECEIVED", "client": "READ-0-controller", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-0-temperature"}
+{"time": 1796454254.001345, "event": "DISCONNECT", "client": "READ-0-sensor", "rc": 0}
+{"time": 1796454254.001997, "event": "DISCONNECT", "client": "READ-0-monitor", "rc": 0}
+{"time": 1796454254.002941, "event": "DISCONNECT", "client": "READ-0-controller", "rc": 0}
+{"time": 1796454254.004289, "event": "DISCONNECT", "client": "READ-0-device", "rc": 0}
+{"time": 1796454254.0078459, "event": "CONNACK", "client": "READ-1-sensor", "rc": 0}
+{"time": 1796454254.008023, "event": "SUBSCRIBE", "client": "READ-1-sensor", "topic_filter": "factory/machine1/control", "mid": 1, "rc": 0}
+{"time": 1796454254.0086982, "event": "SUBACK", "client": "READ-1-sensor", "mid": 1, "rc": 1}
+{"time": 1796454254.011351, "event": "CONNACK", "client": "READ-1-monitor", "rc": 0}
+{"time": 1796454254.011544, "event": "SUBSCRIBE", "client": "READ-1-monitor", "topic_filter": "factory/machine1/control", "mid": 1, "rc": 0}
+{"time": 1796454254.012098, "event": "SUBACK", "client": "READ-1-monitor", "mid": 1, "rc": 1}
+{"time": 1796454254.015423, "event": "CONNACK", "client": "READ-1-controller", "rc": 0}
+{"time": 1796454254.015579, "event": "SUBSCRIBE", "client": "READ-1-controller", "topic_filter": "factory/machine1/control", "mid": 1, "rc": 0}
+{"time": 1796454254.016145, "event": "SUBACK", "client": "READ-1-controller", "mid": 1, "rc": 1}
+{"time": 1796454254.018902, "event": "CONNACK", "client": "READ-1-device", "rc": 0}
+{"time": 1796454254.019069, "event": "SUBSCRIBE", "client": "READ-1-device", "topic_filter": "factory/machine1/control", "mid": 1, "rc": 0}
+{"time": 1796454254.019525, "event": "SUBACK", "client": "READ-1-device", "mid": 1, "rc": 1}
+{"time": 1796454254.019645, "event": "PUBLISH", "client": "pub-controller", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-1-control", "mid": 3, "rc": 0}
+{"time": 1796454254.020071, "event": "PUBACK", "client": "pub-controller", "mid": 3, "rc": 0}
+{"time": 1796454254.061148, "event": "RECEIVED", "client": "READ-1-device", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-1-control"}
+{"time": 1796454256.024711, "event": "DISCONNECT", "client": "READ-1-sensor", "rc": 0}
+{"time": 1796454256.025227, "event": "DISCONNECT", "client": "READ-1-monitor", "rc": 0}
+{"time": 1796454256.025711, "event": "DISCONNECT", "client": "READ-1-controller", "rc": 0}
+{"time": 1796454256.0261161, "event": "DISCONNECT", "client": "READ-1-device", "rc": 0}
+{"time": 1796454256.029634, "event": "CONNACK", "client": "WILDCARD-2-sensor", "rc": 0}
+{"time": 1796454256.029797, "event": "SUBSCRIBE", "client": "WILDCARD-2-sensor", "topic_filter": "factory/#", "mid": 1, "rc": 0}
+{"time": 1796454256.030386, "event": "SUBACK", "client": "WILDCARD-2-sensor", "mid": 1, "rc": 1}
+{"time": 1796454256.0328, "event": "CONNACK", "client": "WILDCARD-2-monitor", "rc": 0}
+{"time": 1796454256.0329301, "event": "SUBSCRIBE", "client": "WILDCARD-2-monitor", "topic_filter": "factory/#", "mid": 1, "rc": 0}
+{"time": 1796454256.033369, "event": "SUBACK", "client": "WILDCARD-2-monitor", "mid": 1, "rc": 1}
+{"time": 1796454256.035455, "event": "CONNACK", "client": "WILDCARD-2-controller", "rc": 0}
+{"time": 1796454256.035578, "event": "SUBSCRIBE", "client": "WILDCARD-2-controller", "topic_filter": "factory/#", "mid": 1, "rc": 0}
+{"time": 1796454256.036018, "event": "SUBACK", "client": "WILDCARD-2-controller", "mid": 1, "rc": 1}
+{"time": 1796454256.038635, "event": "CONNACK", "client": "WILDCARD-2-device", "rc": 0}
+{"time": 1796454256.03873, "event": "SUBSCRIBE", "client": "WILDCARD-2-device", "topic_filter": "factory/#", "mid": 1, "rc": 0}
+{"time": 1796454256.039099, "event": "SUBACK", "client": "WILDCARD-2-device", "mid": 1, "rc": 1}
+{"time": 1796454256.039218, "event": "PUBLISH", "client": "pub-sensor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-2-temperature", "mid": 4, "rc": 0}
+{"time": 1796454256.039659, "event": "PUBACK", "client": "pub-sensor", "mid": 4, "rc": 0}
+{"time": 1796454256.0397482, "event": "PUBLISH", "client": "pub-controller", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-2-control", "mid": 4, "rc": 0}
+{"time": 1796454256.040108, "event": "PUBACK", "client": "pub-controller", "mid": 4, "rc": 0}
+{"time": 1796454256.07376, "event": "RECEIVED", "client": "WILDCARD-2-monitor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-2-temperature"}
+{"time": 1796454256.076859, "event": "RECEIVED", "client": "WILDCARD-2-controller", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-2-temperature"}
+{"time": 1796454256.079832, "event": "RECEIVED", "client": "WILDCARD-2-device", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-2-control"}
+{"time": 1796454258.045801, "event": "DISCONNECT", "client": "WILDCARD-2-sensor", "rc": 0}
+{"time": 1796454258.046334, "event": "DISCONNECT", "client": "WILDCARD-2-monitor", "rc": 0}
+{"time": 1796454258.0467358, "event": "DISCONNECT", "client": "WILDCARD-2-controller", "rc": 0}
+{"time": 1796454258.047179, "event": "DISCONNECT", "client": "WILDCARD-2-device", "rc": 0}
+{"time": 1796454258.05107, "event": "CONNACK", "client": "WILDCARD-3-sensor", "rc": 0}
+{"time": 1796454258.051232, "event": "SUBSCRIBE", "client": "WILDCARD-3-sensor", "topic_filter": "factory/+/+", "mid": 1, "rc": 0}
+{"time": 1796454258.0523572, "event": "SUBACK", "client": "WILDCARD-3-sensor", "mid": 1, "rc": 1}
+{"time": 1796454258.05466, "event": "CONNACK", "client": "WILDCARD-3-monitor", "rc": 0}
+{"time": 1796454258.0547771, "event": "SUBSCRIBE", "client": "WILDCARD-3-monitor", "topic_filter": "factory/+/+", "mid": 1, "rc": 0}
+{"time": 1796454258.055231, "event": "SUBACK", "client": "WILDCARD-3-monitor", "mid": 1, "rc": 1}
+{"time": 1796454258.0581188, "event": "CONNACK", "client": "WILDCARD-3-controller", "rc": 0}
+{"time": 1796454258.058617, "event": "SUBSCRIBE", "client": "WILDCARD-3-controller", "topic_filter": "factory/+/+", "mid": 1, "rc": 0}
+{"time": 1796454258.059646, "event": "SUBACK", "client": "WILDCARD-3-controller", "mid": 1, "rc": 1}
+{"time": 1796454258.0623229, "event": "CONNACK", "client": "WILDCARD-3-device", "rc": 0}
+{"time": 1796454258.062495, "event": "SUBSCRIBE", "client": "WILDCARD-3-device", "topic_filter": "factory/+/+", "mid": 1, "rc": 0}
+{"time": 1796454258.062933, "event": "SUBACK", "client": "WILDCARD-3-device", "mid": 1, "rc": 1}
+{"time": 1796454258.0630558, "event": "PUBLISH", "client": "pub-sensor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-3-temperature", "mid": 5, "rc": 0}
+{"time": 1796454258.063513, "event": "PUBACK", "client": "pub-sensor", "mid": 5, "rc": 0}
+{"time": 1796454258.0636008, "event": "PUBLISH", "client": "pub-controller", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-3-control", "mid": 5, "rc": 0}
+{"time": 1796454258.0639832, "event": "PUBACK", "client": "pub-controller", "mid": 5, "rc": 0}
+{"time": 1796454258.0964532, "event": "RECEIVED", "client": "WILDCARD-3-monitor", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-3-temperature"}
+{"time": 1796454258.1007261, "event": "RECEIVED", "client": "WILDCARD-3-controller", "topic": "factory/machine1/temperature", "test_id": "949f6502e85a-read-3-temperature"}
+{"time": 1796454258.1036742, "event": "RECEIVED", "client": "WILDCARD-3-device", "topic": "factory/machine1/control", "test_id": "949f6502e85a-read-3-control"}
+{"time": 1796454260.065547, "event": "DISCONNECT", "client": "WILDCARD-3-sensor", "rc": 0}
+{"time": 1796454260.0660238, "event": "DISCONNECT", "client": "WILDCARD-3-monitor", "rc": 0}
+{"time": 1796454260.06651, "event": "DISCONNECT", "client": "WILDCARD-3-controller", "rc": 0}
+{"time": 1796454260.066925, "event": "DISCONNECT", "client": "WILDCARD-3-device", "rc": 0}
+{"time": 1796454260.067223, "event": "DISCONNECT", "client": "pub-sensor", "rc": 0}
+{"time": 1796454260.067466, "event": "DISCONNECT", "client": "pub-monitor", "rc": 0}
+{"time": 1796454260.067656, "event": "DISCONNECT", "client": "pub-controller", "rc": 0}
+{"time": 1796454260.0678751, "event": "DISCONNECT", "client": "pub-device", "rc": 0}

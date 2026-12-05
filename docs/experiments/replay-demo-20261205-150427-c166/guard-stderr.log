@@ -1,0 +1,9 @@
+已訂閱 factory/machine1/temperature
+判定 seq=1469915110831 Accepted
+判定 seq=1469915110831 Duplicate
+判定 seq=1469915110832 Accepted
+判定 seq=97857 Accepted
+判定 seq=1469915110833 Out of Window
+判定 seq=97858 Accepted
+判定 seq=97859 Accepted
+判定 seq=97860 Accepted
