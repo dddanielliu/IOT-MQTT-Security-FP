@@ -13,3 +13,6 @@ mosquitto/config/certs/
 .venv/
 __pycache__/
 *.pyc
+
+# Direction A device identity (client certs, signing keys)
+/keys/

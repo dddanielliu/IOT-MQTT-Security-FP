@@ -3,6 +3,12 @@
 Simplified logic: fan speed follows the last temperature reading; setpoint stays near 25 C
 with small jitter. Every message is recorded in /out/controller_truth.jsonl as benign,
 for evaluate.py only. The guard never sees these labels.
+
+Direction A: every temperature reading is checked before it is adopted as last_temp, and
+each decision goes to /out/controller_temp_decisions.jsonl for evaluate_a.py.
+  VERIFY=off (default): adopt any JSON object with a numeric "value" (settings A0, A1).
+  VERIFY=sig:           also require a valid Ed25519 signature from the sensor's key and
+                        pass direction C's timestamp + nonce replay check (setting A2).
 """
 import json
 import os
@@ -13,18 +19,57 @@ import uuid
 from common import TOPIC_CTRL, TOPIC_TEMP, connect
 
 OUT = "/out/controller_truth.jsonl"
+TEMP_OUT = "/out/controller_temp_decisions.jsonl"
 INTERVAL_S = 5.0
+VERIFY = os.environ.get("VERIFY", "off")
 
 last_temp = 25.0
 seq = 0
 
+if VERIFY == "sig":
+    from replay_guard import checkmessage  # direction C, mounted read-only from replay/
+    from signing import load_public, verify
+    SENSOR_PUB = load_public(os.environ.get("SENSOR_PUBKEY", "/keys/sensor.pub"))
+    seen = set()  # replay nonces (ts, seq), as in direction C
+
+
+def check_temp(raw):
+    """Return (adopted, reason, msg)."""
+    try:
+        msg = json.loads(raw)
+    except ValueError:
+        return False, "malformed_json", None
+    if not isinstance(msg, dict):
+        return False, "not_an_object", None
+    value = msg.get("value")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False, "bad_value", msg
+    if VERIFY != "sig":
+        return True, "no_verify", msg
+
+    ok, reason = verify(msg, SENSOR_PUB)
+    if not ok:
+        return False, reason, msg
+    ts, nonce_seq = msg["ts"], msg["seq"]
+    if type(ts) is not int or type(nonce_seq) is not int:
+        return False, "bad_ts_seq", msg
+    result = checkmessage(ts, (ts, nonce_seq), int(time.time()), seen)
+    if result != "Accepted":
+        return False, "replay_" + result.lower().replace(" ", "_"), msg
+    return True, "verified", msg
+
 
 def on_temp(client, userdata, message):
     global last_temp
-    try:
-        last_temp = float(json.loads(message.payload)["value"])
-    except (ValueError, KeyError, TypeError):
-        pass
+    raw = message.payload.decode("utf-8", "replace")
+    adopted, reason, msg = check_temp(raw)
+    if adopted:
+        last_temp = float(msg["value"])
+    entry = {"t": time.time(), "id": msg.get("id") if isinstance(msg, dict) else None,
+             "raw": raw[:400], "decision": "adopted" if adopted else "rejected",
+             "reason": reason, "verify": VERIFY}
+    with open(TEMP_OUT, "a") as f:
+        f.write(json.dumps(entry) + "\n")
 
 
 def publish(client, cmd, value):

@@ -1,0 +1,33 @@
+=== direction A, setting A1 (controller VERIFY=off) ===
+label      scenario                sent  adopted  rejected  not_deliv
+benign     normal                    48       47         0          1
+malicious  pw_only_tls               10        0         0         10
+malicious  pw_only_plain             10        0         0         10
+malicious  pw_monitor_cert           10        0         0         10
+malicious  sensor_cert_unsigned      10       10         0          0
+malicious  sensor_cert_bad_sig       10       10         0          0
+malicious  sensor_cert_tampered      10       10         0          0
+malicious  sensor_cert_replay        10       10         0          0
+malicious  full_compromise           10       10         0          0
+
+ASR, all scenarios:                50/80 = 62.5%
+ASR, excluding full_compromise:    40/70 = 57.1%
+FPR (benign rejected / delivered): 0/47 = 0.0%  (benign not delivered: 1)
+
+Attacker connection result per scenario:
+  pw_only_tls            refused: disconnected: Unspecified error  (x10)
+  pw_only_plain          connect_error: ConnectionRefusedError  (x10)
+  pw_monitor_cert        connected  (x10)
+  sensor_cert_unsigned   connected  (x10)
+  sensor_cert_bad_sig    connected  (x10)
+  sensor_cert_tampered   connected  (x10)
+  sensor_cert_replay     connected  (x10)
+  full_compromise        connected  (x10)
+
+Controller reasons (label, scenario, reason) -> count:
+  benign     normal                 no_verify                47
+  malicious  full_compromise        no_verify                10
+  malicious  sensor_cert_bad_sig    no_verify                10
+  malicious  sensor_cert_replay     no_verify                10
+  malicious  sensor_cert_tampered   no_verify                10
+  malicious  sensor_cert_unsigned   no_verify                10

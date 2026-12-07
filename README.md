@@ -107,6 +107,26 @@ in-range residual case that should pass (it documents what range checks cannot c
 
 Re-run the evaluator by itself: `docker compose --profile attack run --rm --no-deps --entrypoint python attacker evaluate.py`
 
+## Direction A: device identity and message source verification
+
+Question: an attacker with the sensor's password publishes forged temperatures to the
+sensor's own topic. The ACL allows this, because the ACL checks the account, not where the
+data comes from. Can identity binding and signed readings stop it?
+
+```bash
+./scripts/gen-client-certs.sh   # once, after gen-certs.sh: client certs + sensor signing key in keys/
+./scripts/run-direction-a.sh    # about 3 minutes; runs A0, A1, A2, then restores the default stack
+```
+
+- A0: password + ACL (unchanged default broker config).
+- A1: `mosquitto-a1.conf`, mutual TLS, identity taken from the client certificate, 1883 removed.
+- A2: A1 + the controller checks the sensor's Ed25519 signature and runs the direction C replay check.
+
+The overlay `docker-compose.direction-a.yml` swaps in a signing Python sensor, gives each
+service its own client certificate, and adds the `attacker-a` service (profile `attack-a`).
+The default stack does not use it. Design, scenarios, results and limitations:
+[docs/direction-a.md](docs/direction-a.md).
+
 ## Users and topics
 
 | User | Topic | Permission |
@@ -122,7 +142,10 @@ Re-run the evaluator by itself: `docker compose --profile attack run --rm --no-d
 - `docker-compose.yml` — broker, sensor, monitor services
 - `mosquitto/config/mosquitto.conf` — broker settings (1883 plaintext, 8883 TLS)
 - `mosquitto/config/acl` — per-user topic rules
+- `mosquitto/config/mosquitto-a1.conf` — direction A broker: mutual TLS only, identity from client cert
 - `mosquitto/config/certs/` — generated CA and broker certificate (git-ignored)
-- `services/` — controller, device (with guard), attacker, evaluator; one Python image
-- `scripts/` — setup, certificate generation, smoke test, sensor simulator, direction B experiment
+- `keys/` — direction A client certificates and sensor signing key (git-ignored)
+- `docker-compose.direction-a.yml` — direction A overlay (signing sensor, client certs, `attacker-a`)
+- `services/` — controller, device (with guard), attackers, evaluators, signing sensor; one Python image
+- `scripts/` — setup, certificate generation, smoke test, sensor simulator, direction A and B experiments
 - `.gitattributes` — forces LF on `.sh` files

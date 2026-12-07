@@ -1,0 +1,69 @@
+mqtt-broker  | 1796625935: Info: running mosquitto as user: mosquitto.
+mqtt-broker  | 1796625935: mosquitto version 2.1.4 starting
+mqtt-broker  | 1796625935: Config loaded from /mosquitto/config/mosquitto.conf.
+mqtt-broker  | 1796625935: Bridge support available.
+mqtt-broker  | 1796625935: Persistence support available.
+mqtt-broker  | 1796625935: TLS support available.
+mqtt-broker  | 1796625935: TLS-PSK support available.
+mqtt-broker  | 1796625935: Websockets support available.
+mqtt-broker  | 1796625935: Plugin builtin-security has registered to receive 'basic-auth' events.
+mqtt-broker  | 1796625935: Warning: File /mosquitto/config/acl has world readable permissions. Future versions will refuse to load this file.
+mqtt-broker  | To fix this, use `chmod 0700 /mosquitto/config/acl`.
+mqtt-broker  | 
+mqtt-broker  | 1796625935: Plugin builtin-security has registered to receive 'acl-check' events.
+mqtt-broker  | 1796625935: Opening ipv4 listen socket on port 1883.
+mqtt-broker  | 1796625935: Opening ipv6 listen socket on port 1883.
+mqtt-broker  | 1796625935: Opening ipv4 listen socket on port 8883.
+mqtt-broker  | 1796625935: Opening ipv6 listen socket on port 8883.
+mqtt-broker  | 1796625935: mosquitto version 2.1.4 running
+mqtt-broker  | 1796625935: New connection from 172.18.0.3:39776 on port 8883.
+mqtt-broker  | 1796625935: New client connected from 172.18.0.3:39776 as auto-62D829F6-4A9F-88E2-5D8B-B58BDDEE043F (p4, c1, k60, u'monitor').
+mqtt-broker  | 1796625935: Client auto-62D829F6-4A9F-88E2-5D8B-B58BDDEE043F negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625936: New connection from 172.18.0.5:36659 on port 8883.
+mqtt-broker  | 1796625936: New connection from 172.18.0.6:55931 on port 8883.
+mqtt-broker  | 1796625936: New client connected from 172.18.0.5:36659 as device (p4, c1, k30, u'device').
+mqtt-broker  | 1796625936: Client device negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625936: New client connected from 172.18.0.6:55931 as controller (p4, c1, k30, u'controller').
+mqtt-broker  | 1796625936: Client controller negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625936: New connection from 172.18.0.4:50369 on port 8883.
+mqtt-broker  | 1796625936: New client connected from 172.18.0.4:50369 as sensor (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625936: Client sensor negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625944: New connection from 172.18.0.7:56931 on port 8883.
+mqtt-broker  | 1796625944: New client connected from 172.18.0.7:56931 as atk-eavesdrop-251334 (p4, c1, k30, u'monitor').
+mqtt-broker  | 1796625944: Client atk-eavesdrop-251334 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625944: New connection from 172.18.0.7:46677 on port 8883.
+mqtt-broker  | 1796625944: New client connected from 172.18.0.7:46677 as atk-pw_only_tls-841a86 (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625944: Client atk-pw_only_tls-841a86 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625949: Client atk-pw_only_tls-841a86 [172.18.0.7:46677] disconnected.
+mqtt-broker  | 1796625949: New connection from 172.18.0.7:36243 on port 1883.
+mqtt-broker  | 1796625949: New client connected from 172.18.0.7:36243 as atk-pw_only_plain-0a88fe (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625953: Client atk-pw_only_plain-0a88fe [172.18.0.7:36243] disconnected.
+mqtt-broker  | 1796625953: New connection from 172.18.0.7:48103 on port 8883.
+mqtt-broker  | 1796625953: New client connected from 172.18.0.7:48103 as atk-pw_monitor_cert-739678 (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625953: Client atk-pw_monitor_cert-739678 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625957: Client atk-pw_monitor_cert-739678 [172.18.0.7:48103] disconnected.
+mqtt-broker  | 1796625957: New connection from 172.18.0.7:47741 on port 8883.
+mqtt-broker  | 1796625957: New client connected from 172.18.0.7:47741 as atk-sensor_cert_unsigned-f613fc (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625957: Client atk-sensor_cert_unsigned-f613fc negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625961: Client atk-sensor_cert_unsigned-f613fc [172.18.0.7:47741] disconnected.
+mqtt-broker  | 1796625961: New connection from 172.18.0.7:47711 on port 8883.
+mqtt-broker  | 1796625961: New client connected from 172.18.0.7:47711 as atk-sensor_cert_bad_sig-d7e545 (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625961: Client atk-sensor_cert_bad_sig-d7e545 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625965: Client atk-sensor_cert_bad_sig-d7e545 [172.18.0.7:47711] disconnected.
+mqtt-broker  | 1796625965: New connection from 172.18.0.7:56399 on port 8883.
+mqtt-broker  | 1796625965: New client connected from 172.18.0.7:56399 as atk-sensor_cert_tampered-077b9c (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625965: Client atk-sensor_cert_tampered-077b9c negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625969: Client atk-sensor_cert_tampered-077b9c [172.18.0.7:56399] disconnected.
+mqtt-broker  | 1796625969: New connection from 172.18.0.7:35241 on port 8883.
+mqtt-broker  | 1796625969: New client connected from 172.18.0.7:35241 as atk-sensor_cert_replay-e80345 (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625969: Client atk-sensor_cert_replay-e80345 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625973: Client atk-sensor_cert_replay-e80345 [172.18.0.7:35241] disconnected.
+mqtt-broker  | 1796625973: New connection from 172.18.0.7:50239 on port 8883.
+mqtt-broker  | 1796625973: New client connected from 172.18.0.7:50239 as atk-full_compromise-ad928e (p4, c1, k30, u'sensor').
+mqtt-broker  | 1796625973: Client atk-full_compromise-ad928e negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+mqtt-broker  | 1796625977: Client atk-full_compromise-ad928e [172.18.0.7:50239] disconnected.
+mqtt-broker  | 1796625977: Client atk-eavesdrop-251334 [172.18.0.7:56931] disconnected.
+mqtt-broker  | 1796625983: OpenSSL Error while trying to get the error[0]: error:0A000126:SSL routines::unexpected eof while reading
+mqtt-broker  | 1796625983: Client sensor [172.18.0.4:50369] disconnected: connection closed by client.
+mqtt-broker  | 1796625983: OpenSSL Error while trying to get the error[0]: error:0A000126:SSL routines::unexpected eof while reading
+mqtt-broker  | 1796625983: Client controller [172.18.0.6:55931] disconnected: connection closed by client.

@@ -1,0 +1,74 @@
+# Direction A overlay. Use together with the base file:
+#   docker compose -f docker-compose.yml -f docker-compose.direction-a.yml ...
+# scripts/run-direction-a.sh does this for each setting.
+#
+#   MQTT_CONF=mosquitto.conf     A0: password + ACL (base broker config, unchanged)
+#   MQTT_CONF=mosquitto-a1.conf  A1/A2: mutual TLS, identity from the client cert, no 1883
+#   VERIFY=off | sig             controller: adopt readings as-is, or verify signature + replay (A2)
+#
+# Every client presents its own client certificate. An A0 broker does not ask for it.
+# Needs ./scripts/gen-client-certs.sh (creates keys/).
+
+services:
+  mosquitto:
+    command: ["mosquitto", "-c", "/mosquitto/config/${MQTT_CONF:-mosquitto.conf}"]
+
+  # Python sensor (signs readings) replaces the shell simulator in this overlay.
+  sensor:
+    build: ./services
+    image: iot-mqtt-app:local
+    entrypoint: ["python", "-u", "sensor.py"]
+    environment:
+      CLIENT_CERT: /keys/client.crt
+      CLIENT_KEY: /keys/client.key
+      SIGN_KEY: /keys/sign.key
+    volumes:
+      - ./keys/clients/sensor.crt:/keys/client.crt:ro
+      - ./keys/clients/sensor.key:/keys/client.key:ro
+      - ./keys/signing/sensor.key:/keys/sign.key:ro
+      - ./experiments:/out
+
+  monitor:
+    entrypoint: ["sh", "-c", "mosquitto_sub -h mosquitto -p 8883 --cafile /certs/ca.crt --cert /keys/client.crt --key /keys/client.key -u monitor -P \"$$MONITOR_PW\" -t factory/machine1/temperature -v"]
+    volumes:
+      - ./keys/clients/monitor.crt:/keys/client.crt:ro
+      - ./keys/clients/monitor.key:/keys/client.key:ro
+
+  controller:
+    environment:
+      VERIFY: ${VERIFY:-off}
+      CLIENT_CERT: /keys/client.crt
+      CLIENT_KEY: /keys/client.key
+      SENSOR_PUBKEY: /keys/sensor.pub
+    volumes:
+      - ./keys/clients/controller.crt:/keys/client.crt:ro
+      - ./keys/clients/controller.key:/keys/client.key:ro
+      - ./keys/signing/sensor.pub:/keys/sensor.pub:ro
+      - ./replay/replay_guard.py:/app/replay_guard.py:ro   # direction C replay check, reused as-is
+
+  device:
+    environment:
+      CLIENT_CERT: /keys/client.crt
+      CLIENT_KEY: /keys/client.key
+    volumes:
+      - ./keys/clients/device.crt:/keys/client.crt:ro
+      - ./keys/clients/device.key:/keys/client.key:ro
+
+  # Attacker for direction A. Only starts with --profile attack-a.
+  attacker-a:
+    build: ./services
+    image: iot-mqtt-app:local
+    profiles: [attack-a]
+    depends_on: [mosquitto]
+    env_file: .env
+    environment:
+      MODE: ${MODE:-?}
+    volumes:
+      - ./mosquitto/config/certs/ca.crt:/certs/ca.crt:ro
+      - ./keys/clients/monitor.crt:/loot/monitor.crt:ro
+      - ./keys/clients/monitor.key:/loot/monitor.key:ro
+      - ./keys/clients/sensor.crt:/loot/sensor.crt:ro
+      - ./keys/clients/sensor.key:/loot/sensor.key:ro
+      - ./keys/signing/sensor.key:/loot/sensor_sign.key:ro
+      - ./experiments:/out
+    command: ["python", "-u", "attacker_a.py"]
