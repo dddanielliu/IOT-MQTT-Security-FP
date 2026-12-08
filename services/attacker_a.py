@@ -10,7 +10,13 @@ Loot, by scenario (mounted under /loot, passwords from .env):
                               from the same compromised operator workstation)
   sensor_cert_*               + sensor's client cert/key (e.g. copied from a gateway),
                               but not the sensor's signing key
-  full_compromise             + sensor's signing key: the device itself is owned (residual risk)
+  full_compromise             + sensor's signing key, naive: own seq counter far from the sensor's
+  full_compromise_mimic       + sensor's signing key, careful: copies the sensor's current seq
+                              (seen by eavesdropping) and sends next to the still-running sensor
+  device_takeover             the device itself is owned: the real sensor is silenced (the run
+                              script pauses it) and the attacker continues its seq at 1 Hz,
+                              reading the counter from the device's memory (/out/sensor_state.json).
+                              Run separately with ATTACK_SET=takeover. Residual risk.
 
 The monitor credentials are also used to eavesdrop on real readings, which feeds the
 tampered and replay scenarios.
@@ -34,6 +40,8 @@ LOOT = "/loot"
 PER_SCENARIO = 10
 PAUSE_S = 0.4
 CONNECT_WAIT_S = 4.0
+QUARANTINE_CLEAR_S = 20.0  # > behavior.QUARANTINE_S, so one scenario's quarantine does not cover the next
+ATTACK_SET = os.environ.get("ATTACK_SET", "main")
 
 SENSOR_PW = os.environ["SENSOR_PW"]
 MONITOR_PW = os.environ["MONITOR_PW"]
@@ -89,24 +97,24 @@ def forged(scenario, value=45.0):
 
 def record(scenario, msg_id, payload, conn, **extra):
     with open(OUT, "a") as f:
-        f.write(json.dumps({"id": msg_id, "label": "malicious", "scenario": scenario,
-                            "raw": payload, "conn": conn, **extra}) + "\n")
+        f.write(json.dumps({"t": time.time(), "id": msg_id, "label": "malicious",
+                            "scenario": scenario, "raw": payload, "conn": conn, **extra}) + "\n")
 
 
-def run(scenario, connect_args, make_messages):
-    """Connect as described, then send the messages (a list of (id, payload, extra))."""
+def run(scenario, connect_args, make_messages, pause=PAUSE_S):
+    """Connect as described, then send the messages (an iterable of (id, payload, extra))."""
     client, conn = open_client(scenario, **connect_args)
-    messages = make_messages()
-    for msg_id, payload, extra in messages:
+    count = 0
+    for msg_id, payload, extra in make_messages():
         if client is not None:
             client.publish(TOPIC_TEMP, payload, qos=1)
         record(scenario, msg_id, payload, conn, **extra)
-        time.sleep(PAUSE_S)
+        count += 1
+        time.sleep(pause)
     if client is not None:
         client.disconnect()
         client.loop_stop()
-    print(f"{scenario:24s} {conn:40s} sent={len(messages) if client else 0}/{len(messages)}",
-          flush=True)
+    print(f"{scenario:24s} {conn:40s} sent={count if client else 0}/{count}", flush=True)
 
 
 def plain_forgeries(scenario, sign_with=None, bad_sig=False):
@@ -144,6 +152,38 @@ def replays():
     return [(orig["id"], json.dumps(orig), {"replay_of": orig["id"]}) for orig in source]
 
 
+def mimic(sign_key):
+    """Signed forgeries whose seq follows the real sensor's latest seq, to look continuous."""
+    from signing import sign
+
+    def make():
+        last_sent = 0
+        for i in range(PER_SCENARIO):
+            with captured_lock:
+                latest = max((m.get("seq", 0) for m in captured), default=0)
+            seq = max(latest, last_sent) + 1
+            last_sent = seq
+            msg = sign({"id": f"atk-full_compromise_mimic-{uuid.uuid4().hex[:8]}",
+                        "value": 45.0 + i * 0.5, "seq": seq, "ts": int(time.time())}, sign_key)
+            yield msg["id"], json.dumps(msg), {}
+    return make
+
+
+def takeover(sign_key):
+    """The real sensor is silenced; continue its counter at its normal rate."""
+    from signing import sign
+
+    def make():
+        with open("/out/sensor_state.json") as f:
+            seq = json.load(f)["seq"]
+        for i in range(PER_SCENARIO):
+            seq += 1
+            msg = sign({"id": f"atk-device_takeover-{uuid.uuid4().hex[:8]}",
+                        "value": 45.0 + i * 0.5, "seq": seq, "ts": int(time.time())}, sign_key)
+            yield msg["id"], json.dumps(msg), {}
+    return make
+
+
 def start_eavesdropper():
     """Subscribe with the monitor's stolen credentials to collect real readings."""
     client, conn = open_client("eavesdrop", "monitor", MONITOR_PW, cert=MONITOR_CERT)
@@ -166,21 +206,29 @@ def start_eavesdropper():
 
 
 def main():
+    from signing import load_private
+    sign_key = load_private(SIGN_KEY)  # used only by the signing-key scenarios
+    sensor_pw = {"user": "sensor", "password": SENSOR_PW}
+    with_sensor_cert = dict(**sensor_pw, cert=SENSOR_CERT)
+
+    if ATTACK_SET == "takeover":
+        print("attacker_a: device takeover (real sensor silenced)", flush=True)
+        run("device_takeover", with_sensor_cert, takeover(sign_key), pause=1.0)
+        time.sleep(1.0)
+        return
+
     print("attacker_a: forged readings on the sensor topic", flush=True)
     eavesdropper = start_eavesdropper()
-    from signing import load_private
-    sign_key = load_private(SIGN_KEY)  # used only by the full_compromise scenario
-
-    sensor_pw = {"user": "sensor", "password": SENSOR_PW}
     run("pw_only_tls", dict(**sensor_pw), plain_forgeries("pw_only_tls"))
     run("pw_only_plain", dict(**sensor_pw, port=1883, tls=False), plain_forgeries("pw_only_plain"))
     run("pw_monitor_cert", dict(**sensor_pw, cert=MONITOR_CERT), plain_forgeries("pw_monitor_cert"))
-    with_sensor_cert = dict(**sensor_pw, cert=SENSOR_CERT)
     run("sensor_cert_unsigned", with_sensor_cert, plain_forgeries("sensor_cert_unsigned"))
     run("sensor_cert_bad_sig", with_sensor_cert, plain_forgeries("sensor_cert_bad_sig", bad_sig=True))
     run("sensor_cert_tampered", with_sensor_cert, tampered)
     run("sensor_cert_replay", with_sensor_cert, replays)
     run("full_compromise", with_sensor_cert, plain_forgeries("full_compromise", sign_with=sign_key))
+    time.sleep(QUARANTINE_CLEAR_S)
+    run("full_compromise_mimic", with_sensor_cert, mimic(sign_key))
 
     print(f"eavesdropped real readings: {len(captured)}", flush=True)
     if eavesdropper is not None:

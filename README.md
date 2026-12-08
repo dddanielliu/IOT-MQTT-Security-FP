@@ -115,12 +115,13 @@ data comes from. Can identity binding and signed readings stop it?
 
 ```bash
 ./scripts/gen-client-certs.sh   # once, after gen-certs.sh: client certs + sensor signing key in keys/
-./scripts/run-direction-a.sh    # about 3 minutes; runs A0, A1, A2, then restores the default stack
+./scripts/run-direction-a.sh    # about 9 minutes; runs A0-A3, then restores the default stack
 ```
 
 - A0: password + ACL (unchanged default broker config).
 - A1: `mosquitto-a1.conf`, mutual TLS, identity taken from the client certificate, 1883 removed.
 - A2: A1 + the controller checks the sensor's Ed25519 signature and runs the direction C replay check.
+- A3: A2 + abnormal client behaviour on the verified stream (rate, seq continuity, quarantine).
 
 The overlay `docker-compose.direction-a.yml` swaps in a signing Python sensor, gives each
 service its own client certificate, and adds the `attacker-a` service (profile `attack-a`).

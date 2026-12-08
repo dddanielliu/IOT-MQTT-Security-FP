@@ -5,6 +5,7 @@
 #   MQTT_CONF=mosquitto.conf     A0: password + ACL (base broker config, unchanged)
 #   MQTT_CONF=mosquitto-a1.conf  A1/A2: mutual TLS, identity from the client cert, no 1883
 #   VERIFY=off | sig             controller: adopt readings as-is, or verify signature + replay (A2)
+#   BEHAVIOR=off | on            controller: abnormal client behaviour checks on the verified stream (A3)
 #
 # Every client presents its own client certificate. An A0 broker does not ask for it.
 # Needs ./scripts/gen-client-certs.sh (creates keys/).
@@ -37,6 +38,7 @@ services:
   controller:
     environment:
       VERIFY: ${VERIFY:-off}
+      BEHAVIOR: ${BEHAVIOR:-off}
       CLIENT_CERT: /keys/client.crt
       CLIENT_KEY: /keys/client.key
       SENSOR_PUBKEY: /keys/sensor.pub
@@ -63,6 +65,7 @@ services:
     env_file: .env
     environment:
       MODE: ${MODE:-?}
+      ATTACK_SET: ${ATTACK_SET:-main}
     volumes:
       - ./mosquitto/config/certs/ca.crt:/certs/ca.crt:ro
       - ./keys/clients/monitor.crt:/loot/monitor.crt:ro

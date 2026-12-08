@@ -1,0 +1,42 @@
+=== direction A, setting A2 (controller VERIFY=sig, BEHAVIOR=off) ===
+label      scenario                sent  adopted  rejected  not_deliv
+benign     normal                   115      112         2          1
+malicious  pw_only_tls               10        0         0         10
+malicious  pw_only_plain             10        0         0         10
+malicious  pw_monitor_cert           10        0         0         10
+malicious  sensor_cert_unsigned      10        0        10          0
+malicious  sensor_cert_bad_sig       10        0        10          0
+malicious  sensor_cert_tampered      10        0        10          0
+malicious  sensor_cert_replay        10        0        10          0
+malicious  full_compromise           10       10         0          0
+malicious  full_compromise_mimic     10       10         0          0
+malicious  device_takeover           10       10         0          0
+
+ASR, all scenarios:                30/100 = 30.0%
+ASR, signing key not stolen:       0/70 = 0.0%
+ASR, signing key stolen:           30/30 = 100.0%
+FPR, whole run (incl. quarantine): 2/114 = 1.8%  (benign not delivered: 1)
+FPR, before any attack:            0/31 = 0.0%
+
+Attacker connection result per scenario:
+  pw_only_tls            refused: disconnected: Unspecified error  (x10)
+  pw_only_plain          connect_error: ConnectionRefusedError  (x10)
+  pw_monitor_cert        connected  (x10)
+  sensor_cert_unsigned   connected  (x10)
+  sensor_cert_bad_sig    connected  (x10)
+  sensor_cert_tampered   connected  (x10)
+  sensor_cert_replay     connected  (x10)
+  full_compromise        connected  (x10)
+  full_compromise_mimic  connected  (x10)
+  device_takeover        connected  (x10)
+
+Controller reasons (label, scenario, reason) -> count:
+  benign     normal                 replay_duplicate         2
+  benign     normal                 verified                 112
+  malicious  device_takeover        verified                 10
+  malicious  full_compromise        verified                 10
+  malicious  full_compromise_mimic  verified                 10
+  malicious  sensor_cert_bad_sig    bad_signature            10
+  malicious  sensor_cert_replay     replay_duplicate         10
+  malicious  sensor_cert_tampered   bad_signature            10
+  malicious  sensor_cert_unsigned   unsigned                 10

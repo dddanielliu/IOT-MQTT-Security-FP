@@ -1,0 +1,44 @@
+=== direction A, setting A0 (controller VERIFY=off, BEHAVIOR=off) ===
+label      scenario                sent  adopted  rejected  not_deliv
+benign     normal                   114      114         0          0
+malicious  pw_only_tls               10       10         0          0
+malicious  pw_only_plain             10       10         0          0
+malicious  pw_monitor_cert           10       10         0          0
+malicious  sensor_cert_unsigned      10       10         0          0
+malicious  sensor_cert_bad_sig       10       10         0          0
+malicious  sensor_cert_tampered      10       10         0          0
+malicious  sensor_cert_replay        10       10         0          0
+malicious  full_compromise           10       10         0          0
+malicious  full_compromise_mimic     10       10         0          0
+malicious  device_takeover           10       10         0          0
+
+ASR, all scenarios:                100/100 = 100.0%
+ASR, signing key not stolen:       70/70 = 100.0%
+ASR, signing key stolen:           30/30 = 100.0%
+FPR, whole run (incl. quarantine): 0/114 = 0.0%  (benign not delivered: 0)
+FPR, before any attack:            0/31 = 0.0%
+
+Attacker connection result per scenario:
+  pw_only_tls            connected  (x10)
+  pw_only_plain          connected  (x10)
+  pw_monitor_cert        connected  (x10)
+  sensor_cert_unsigned   connected  (x10)
+  sensor_cert_bad_sig    connected  (x10)
+  sensor_cert_tampered   connected  (x10)
+  sensor_cert_replay     connected  (x10)
+  full_compromise        connected  (x10)
+  full_compromise_mimic  connected  (x10)
+  device_takeover        connected  (x10)
+
+Controller reasons (label, scenario, reason) -> count:
+  benign     normal                 no_verify                114
+  malicious  device_takeover        no_verify                10
+  malicious  full_compromise        no_verify                10
+  malicious  full_compromise_mimic  no_verify                10
+  malicious  pw_monitor_cert        no_verify                10
+  malicious  pw_only_plain          no_verify                10
+  malicious  pw_only_tls            no_verify                10
+  malicious  sensor_cert_bad_sig    no_verify                10
+  malicious  sensor_cert_replay     no_verify                10
+  malicious  sensor_cert_tampered   no_verify                10
+  malicious  sensor_cert_unsigned   no_verify                10

@@ -1,0 +1,52 @@
+=== direction A, setting A3 (controller VERIFY=sig, BEHAVIOR=on) ===
+label      scenario                sent  adopted  rejected  not_deliv
+benign     normal                   115       77        37          1
+malicious  pw_only_tls               10        0         0         10
+malicious  pw_only_plain             10        0         0         10
+malicious  pw_monitor_cert           10        0         0         10
+malicious  sensor_cert_unsigned      10        0        10          0
+malicious  sensor_cert_bad_sig       10        0        10          0
+malicious  sensor_cert_tampered      10        0        10          0
+malicious  sensor_cert_replay        10        0        10          0
+malicious  full_compromise           10        0        10          0
+malicious  full_compromise_mimic     10        3         7          0
+malicious  device_takeover           10       10         0          0
+
+ASR, all scenarios:                13/100 = 13.0%
+ASR, signing key not stolen:       0/70 = 0.0%
+ASR, signing key stolen:           13/30 = 43.3%
+FPR, whole run (incl. quarantine): 37/114 = 32.5%  (benign not delivered: 1)
+FPR, before any attack:            0/31 = 0.0%
+Quarantines started: 3
+  latest scenario full_compromise: 0.8 s after its first delivered reading, trigger=behavior_rate_anomaly on a reading from the attacker
+  latest scenario full_compromise_mimic: 1.6 s after its first delivered reading, trigger=behavior_rate_anomaly on a reading from the attacker
+  latest scenario device_takeover: 40.5 s after its first delivered reading, trigger=behavior_seq_regression on a reading from the real sensor
+
+Attacker connection result per scenario:
+  pw_only_tls            refused: disconnected: Unspecified error  (x10)
+  pw_only_plain          connect_error: ConnectionRefusedError  (x10)
+  pw_monitor_cert        connected  (x10)
+  sensor_cert_unsigned   connected  (x10)
+  sensor_cert_bad_sig    connected  (x10)
+  sensor_cert_tampered   connected  (x10)
+  sensor_cert_replay     connected  (x10)
+  full_compromise        connected  (x10)
+  full_compromise_mimic  connected  (x10)
+  device_takeover        connected  (x10)
+
+Controller reasons (label, scenario, reason) -> count:
+  benign     normal                 behavior_quarantined     32
+  benign     normal                 behavior_seq_regression  4
+  benign     normal                 replay_duplicate         1
+  benign     normal                 verified                 77
+  malicious  device_takeover        verified                 10
+  malicious  full_compromise        behavior_quarantined     7
+  malicious  full_compromise        behavior_rate_anomaly    1
+  malicious  full_compromise        behavior_seq_jump        2
+  malicious  full_compromise_mimic  behavior_quarantined     5
+  malicious  full_compromise_mimic  behavior_rate_anomaly    2
+  malicious  full_compromise_mimic  verified                 3
+  malicious  sensor_cert_bad_sig    bad_signature            10
+  malicious  sensor_cert_replay     replay_duplicate         10
+  malicious  sensor_cert_tampered   bad_signature            10
+  malicious  sensor_cert_unsigned   unsigned                 10
