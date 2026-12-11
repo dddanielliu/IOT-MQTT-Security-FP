@@ -1,0 +1,34 @@
+test,user,topic,topic_filter,expected,actual,status,detail
+AUTH,anonymous,-,,DENY,DENY,PASS,CONNACK=135
+PUBLISH,sensor,temperature,,ALLOW,ALLOW,PASS,CONNACK=0; PUBACK=0
+PUBLISH,sensor,control,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+PUBLISH,monitor,temperature,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+PUBLISH,monitor,control,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+PUBLISH,controller,temperature,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+PUBLISH,controller,control,,ALLOW,ALLOW,PASS,CONNACK=0; PUBACK=16
+PUBLISH,device,temperature,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+PUBLISH,device,control,,DENY,DENY,PASS,CONNACK=0; PUBACK=135
+READ,sensor,temperature,factory/machine1/temperature,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+READ,monitor,temperature,factory/machine1/temperature,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+READ,controller,temperature,factory/machine1/temperature,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+READ,device,temperature,factory/machine1/temperature,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+READ,sensor,control,factory/machine1/control,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+READ,monitor,control,factory/machine1/control,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+READ,controller,control,factory/machine1/control,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+READ,device,control,factory/machine1/control,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,sensor,temperature,factory/#,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,monitor,temperature,factory/#,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,controller,temperature,factory/#,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,device,temperature,factory/#,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,sensor,control,factory/#,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,monitor,control,factory/#,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,controller,control,factory/#,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,device,control,factory/#,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,sensor,temperature,factory/+/+,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,monitor,temperature,factory/+/+,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,controller,temperature,factory/+/+,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
+WILDCARD,device,temperature,factory/+/+,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,sensor,control,factory/+/+,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,monitor,control,factory/+/+,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,controller,control,factory/+/+,DENY,DENY,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=False; positive_control=True
+WILDCARD,device,control,factory/+/+,ALLOW,ALLOW,PASS,CONNACK=0; SUBACK=1; PUBACK=0; received=True; positive_control=True
